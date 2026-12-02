@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 // Feedback service Page
+=======
+// Feedback Service Page
+>>>>>>> 60e1a5f161bc7a84b6c7e158fceaa700bdf43086
 
 package com.example.mohit.Ecomm.service;
 
