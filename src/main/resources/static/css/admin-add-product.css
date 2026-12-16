@@ -660,3 +660,98 @@
 .image-url-input::placeholder {
     color: #94a3b8;
 }
+
+
+/* =========================================
+   Product Images - Consistent Form Layout
+========================================= */
+
+.image-form-content {
+    padding: 28px;
+}
+
+.image-form-content > .form-group {
+    margin-bottom: 22px;
+}
+
+.image-form-content .form-group label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* External Image URL */
+.image-url-input {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #dbe2ea;
+    border-radius: 7px;
+    background: #fff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.image-url-input:focus {
+    outline: none;
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Help Text */
+.help-text {
+    display: block;
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Upload Box */
+.upload-box {
+    width: 100%;
+    min-height: 180px;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* File Input */
+.upload-area input[type="file"] {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px;
+    border: 1px solid #dbe2ea;
+    border-radius: 7px;
+    background: #fff;
+    color: #475569;
+    font-family: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+/* Gallery */
+.image-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 180px));
+}
+
+/* Image Count */
+#galleryCount {
+    margin-bottom: 0;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .image-form-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .image-form-content {
+        padding: 16px;
+    }
+}

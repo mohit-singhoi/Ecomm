@@ -1,4 +1,4 @@
-// Wishlist Service 
+// Wishlist Service Page
 
 package com.example.mohit.Ecomm.service;
 

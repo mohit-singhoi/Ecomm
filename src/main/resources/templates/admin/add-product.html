@@ -121,7 +121,11 @@
 
             </div>
         </section>
+		
 
+		<!--- UI Changes Has been Done here 
+			
+			
         <section class="form-card">
 
 			<div class="form-card-header">
@@ -172,6 +176,71 @@
                 </p>
             </div>
         </section>
+		
+		--->
+		
+
+		<section class="form-card">
+
+		    <div class="form-card-header">
+		        <div class="form-icon">02</div>
+		        <div>
+		            <h2>Product Images</h2>
+		            <p>Upload multiple product images or use an image URL.</p>
+		        </div>
+		    </div>
+
+		    <!-- Image Section Content -->
+		    <div class="image-form-content">
+
+		        <div class="form-group">
+		            <label for="imageUrl">External Image URL (Optional)</label>
+
+		            <input type="url"
+		                   id="imageUrl"
+		                   class="image-url-input"
+		                   th:field="*{imageUrl}"
+		                   maxlength="2048"
+		                   placeholder="https://example.com/product-image.jpg">
+
+		            <small class="help-text">
+		                Retains compatibility with existing URL-based products.
+		            </small>
+		        </div>
+
+		        <div class="url-preview" id="urlPreviewContainer" hidden>
+		            <img id="urlPreview" src="" alt="External product image preview">
+		            <span>External image preview</span>
+		        </div>
+
+		        <div class="upload-area">
+
+		            <label for="images" class="upload-box">
+		                <span class="upload-icon">↑</span>
+		                <strong>Choose product images</strong>
+		                <span>Click to browse files from your device</span>
+		                <span class="help-text">
+		                    JPG, PNG or WEBP · Maximum 5 MB per image
+		                </span>
+		            </label>
+
+		            <input type="file"
+		                   id="images"
+		                   name="images"
+		                   accept="image/jpeg,image/png,image/webp"
+		                   multiple>
+
+		            <div id="galleryPreview" class="image-grid"></div>
+
+		            <p id="galleryCount" class="help-text" aria-live="polite">
+		                No images selected.
+		            </p>
+
+		        </div>
+
+		    </div>
+		</section>
+
 
         <div class="form-actions">
             <a th:href="@{/admin/products}" class="cancel-button">
