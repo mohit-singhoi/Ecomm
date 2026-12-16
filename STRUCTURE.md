@@ -525,9 +525,9 @@ The project maintains three main documentation files:
 
 | File | Purpose |
 |---|---|
-| `📖 [README.md](README.md)` | Project introduction, features, technologies and setup instructions |
-| `⚙️ [WORKING.md](WORKING.md)` | Development progress, implemented features, testing and pending work |
-| `🏗️ [STRUCTURE.md](STRUCTURE.md)` | Project directory organization and architectural responsibilities |
+| 📖 [README.md](README.md) | Project introduction, features, technologies and setup instructions |
+| ⚙️ [WORKING.md](WORKING.md) | Development progress, implemented features, testing and pending work |
+| 🏗️ [STRUCTURE.md](STRUCTURE.md) | Project directory organization and architectural responsibilities |
 
 ---
 
