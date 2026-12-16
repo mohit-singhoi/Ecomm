@@ -800,15 +800,11 @@ The remaining work includes final integration testing, payment/refund verificati
 
 Potential improvements include:
 
-- Enhanced order tracking.
-- Improved admin analytics and reporting.
 - Additional payment reconciliation.
 - Permanent customer deletion with relationship handling.
-- Enhanced product image management.
 - Improved security auditing.
-- Privacy Policy page.
-- Terms and Conditions page.
 - Production deployment.
+- Original Domain setup
 
 ---
 
