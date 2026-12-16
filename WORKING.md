@@ -818,9 +818,9 @@ ShopSphere maintains three primary documentation files.
 
 | File | Purpose |
 |---|---|
-| README.md | Project overview, features, setup and usage |
-| 📖 [README.md](README.md) | Development history and application workflows |
-| STRUCTURE.md | Project folder and package organization |
+| 📖 [README.md](README.md) | Project overview, features, setup and usage |
+| ⚙️ [WORKING.md](WORKING.md) | Development history and application workflows |
+| 🏗️ [STRUCTURE.md](STRUCTURE.md) | Project folder and package organization |
 
 Update this document whenever a major feature is added, modified, tested, or fixed.
 
