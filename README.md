@@ -291,7 +291,7 @@ Suggested screenshots:
 
 Example:
 
-    ![ShopSphere Home Page](screenshots/home.png)
+    ![ShopSphere Public Home Page](Screenshots/Public_SS/01_HomePage.png)
 
 ---
 
