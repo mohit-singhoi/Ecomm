@@ -291,7 +291,14 @@ Suggested screenshots:
 
 Example:
 
-    ![ShopSphere Public Home Page](Screenshots/Public_SS/01_HomePage.png)
+   ### 🏠 Home Pages
+
+| Before Login | After Login |
+|---|---|
+| <img src="Screenshot/Public_SS/_01_HomePage.png" width="450"> | <img src="Screenshot/Public_SS/12_HomePage1.png" width="450"> |
+| **Public Home Page** | **Authenticated Home Page** |
+
+---
 
 ---
 
