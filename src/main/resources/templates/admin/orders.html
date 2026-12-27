@@ -246,6 +246,8 @@
                         </small>
                     </div>
 
+					<!---
+						
                     <button type="button"
                             class="btn btn-outline-secondary"
                             id="resetFilters">
@@ -254,6 +256,66 @@
                         Reset Filters
 
                     </button>
+					
+					--->
+					
+					<div class="d-flex flex-wrap gap-2">
+
+					    <!-- Export Dropdown -->
+					    <div class="dropdown">
+
+					        <button type="button"
+					                class="btn btn-success dropdown-toggle"
+					                id="exportDropdown"
+					                data-bs-toggle="dropdown"
+					                aria-expanded="false">
+
+					            <i class="fa-solid fa-file-export me-2"></i>
+					            Export Report
+
+					        </button>
+
+					        <ul class="dropdown-menu dropdown-menu-end shadow"
+					            aria-labelledby="exportDropdown">
+
+					            <li>
+					                <button type="button"
+					                        class="dropdown-item"
+					                        id="exportExcel">
+
+					                    <i class="fa-solid fa-file-excel text-success me-2"></i>
+					                    Export to Excel (.xlsx)
+
+					                </button>
+					            </li>
+
+					            <li>
+					                <button type="button"
+					                        class="dropdown-item"
+					                        id="exportPDF">
+
+					                    <i class="fa-solid fa-file-pdf text-danger me-2"></i>
+					                    Export to PDF (.pdf)
+
+					                </button>
+					            </li>
+
+					        </ul>
+
+					    </div>
+
+					    <!-- Reset Filters -->
+					    <button type="button"
+					            class="btn btn-outline-secondary"
+					            id="resetFilters">
+
+					        <i class="fa-solid fa-rotate-left me-2"></i>
+					        Reset Filters
+
+					    </button>
+
+					</div>
+					
 
                 </div>
 
@@ -498,85 +560,856 @@
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
 </script>
 
+<!-- Excel Export Library -->
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+
+<!-- PDF Export Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- PDF Table Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
 <!-- Admin Navbar JS -->
 <script th:src="@{/js/admin-navbar.js}"></script>
 
 <!-- Search and Filter -->
 <script>
+document.addEventListener("DOMContentLoaded", function () {
 
-    document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("orderSearch");
+    const statusFilter = document.getElementById("statusFilter");
+    const resetButton = document.getElementById("resetFilters");
 
-        const searchInput = document.getElementById("orderSearch");
-        const statusFilter = document.getElementById("statusFilter");
-        const resetButton = document.getElementById("resetFilters");
+    const exportExcelButton = document.getElementById("exportExcel");
+    const exportPDFButton = document.getElementById("exportPDF");
 
-        const rows = Array.from(
-            document.querySelectorAll("#ordersTable tbody tr[data-status]")
-        );
+    const rows = Array.from(
+        document.querySelectorAll("#ordersTable tbody tr[data-status]")
+    );
 
-        const noResults = document.getElementById("noSearchResults");
-        const emptyState = document.querySelector(".orders-page .empty-state");
-        const visibleCount = document.getElementById("visibleOrdersCount");
+    const noResults = document.getElementById("noSearchResults");
+    const visibleCount = document.getElementById("visibleOrdersCount");
 
-        function filterOrders() {
+    // =====================================================
+    // FILTER ORDERS
+    // =====================================================
 
-            const searchValue = searchInput.value
-                .trim()
-                .toLowerCase();
+    function filterOrders() {
 
-            const selectedStatus = statusFilter.value;
+        const searchValue = searchInput.value.trim().toLowerCase();
+        const selectedStatus = statusFilter.value;
 
-            let count = 0;
+        let count = 0;
 
-            rows.forEach(function (row) {
+        rows.forEach(function (row) {
 
-                const rowText = row.textContent.toLowerCase();
-                const rowStatus = row.dataset.status;
+            const rowText = row.textContent.toLowerCase();
+            const rowStatus = row.dataset.status;
 
-                const matchesSearch =
-                    rowText.includes(searchValue);
+            const matchesSearch = rowText.includes(searchValue);
 
-                const matchesStatus =
-                    selectedStatus === "" ||
-                    rowStatus === selectedStatus;
+            const matchesStatus =
+                selectedStatus === "" ||
+                rowStatus === selectedStatus;
 
-                const shouldShow =
-                    matchesSearch && matchesStatus;
+            const shouldShow = matchesSearch && matchesStatus;
 
-                row.style.display = shouldShow ? "" : "none";
+            row.style.display = shouldShow ? "" : "none";
 
-                if (shouldShow) {
-                    count++;
-                }
-
-            });
-
-            visibleCount.textContent = count;
-
-            noResults.classList.toggle(
-                "d-none",
-                count !== 0 || rows.length === 0
-            );
-
-        }
-
-        searchInput.addEventListener("input", filterOrders);
-
-        statusFilter.addEventListener("change", filterOrders);
-
-        resetButton.addEventListener("click", function () {
-
-            searchInput.value = "";
-            statusFilter.value = "";
-
-            filterOrders();
+            if (shouldShow) {
+                count++;
+            }
 
         });
+
+        visibleCount.textContent = count;
+
+        noResults.classList.toggle(
+            "d-none",
+            count !== 0 || rows.length === 0
+        );
+    }
+
+    // =====================================================
+    // GET CURRENTLY FILTERED ORDERS
+    // =====================================================
+
+    function getFilteredOrders() {
+
+        return rows.filter(function (row) {
+            return row.style.display !== "none";
+        });
+    }
+
+    // =====================================================
+    // REPORT INFORMATION
+    // =====================================================
+
+    function getReportInfo() {
+
+        const selectedStatus = statusFilter.value;
+        const searchValue = searchInput.value.trim();
+
+        let reportTitle = "All Orders Report";
+
+        if (selectedStatus !== "") {
+            reportTitle = selectedStatus + " Orders Report";
+        }
+
+        if (searchValue !== "") {
+            reportTitle = selectedStatus !== ""
+                ? selectedStatus + " Orders Search Report"
+                : "Order Search Report";
+        }
+
+        return {
+            title: reportTitle,
+            status: selectedStatus || "All Statuses",
+            search: searchValue || "None",
+            generatedAt: new Date().toLocaleString("en-IN"),
+            generatedDate: new Date().toLocaleDateString("en-IN")
+        };
+    }
+
+    // =====================================================
+    // EXTRACT TABLE DATA
+    // Excludes Action column
+    // =====================================================
+
+    function getExportData(filteredRows) {
+
+        const headers = [
+            "Order ID",
+            "Customer",
+            "Email",
+            "Order Date",
+            "Total Amount (INR)",
+            "Status"
+        ];
+
+        const data = filteredRows.map(function (row) {
+
+            const cells = row.querySelectorAll("td");
+
+            return [
+                cells[0].textContent.trim(),
+                cells[1].textContent.trim(),
+                cells[2].textContent.trim(),
+                cells[3].textContent.trim(),
+                parseFloat(
+                    cells[4].textContent
+                        .replace("₹", "")
+                        .replace(/,/g, "")
+                        .trim()
+                ) || 0,
+                cells[5].textContent.trim()
+            ];
+
+        });
+
+        return {
+            headers: headers,
+            data: data
+        };
+    }
+
+
+
+	// =====================================================
+	// SHOPSPHERE - CLEAN EXCEL ORDER REPORT
+	// =====================================================
+
+	async function exportToExcel() {
+
+	    const filteredRows = getFilteredOrders();
+
+	    if (filteredRows.length === 0) {
+	        alert("No orders available to export.");
+	        return;
+	    }
+
+	    const reportInfo = getReportInfo();
+	    const exportData = getExportData(filteredRows);
+
+	    let totalAmount = 0;
+
+	    exportData.data.forEach(function (order) {
+	        totalAmount += Number(order[4]) || 0;
+	    });
+
+	    // =====================================================
+	    // CREATE WORKBOOK
+	    // =====================================================
+
+	    const workbook = new ExcelJS.Workbook();
+
+	    workbook.creator = "ShopSphere";
+	    workbook.title = reportInfo.title;
+	    workbook.subject = "Order Management Report";
+
+	    const worksheet = workbook.addWorksheet("Orders Report", {
+	        views: [
+	            {
+	                state: "frozen",
+	                ySplit: 6,
+	                showGridLines: false
+	            }
+	        ]
+	    });
+
+	    const navy = "28375A";
+	    const white = "FFFFFF";
+	    const gray = "667085";
+	    const lightBlue = "EAF0F8";
+	    const lightGray = "F4F7FA";
+	    const borderColor = "D9E0E8";
+
+	    // =====================================================
+	    // COLUMN WIDTHS
+	    // =====================================================
+
+	    worksheet.columns = [
+	        { width: 14 },
+	        { width: 24 },
+	        { width: 34 },
+	        { width: 24 },
+	        { width: 22 },
+	        { width: 18 }
+	    ];
+
+		// =====================================================
+		// MAIN REPORT HEADER - COMPACT
+		// =====================================================
+
+		worksheet.mergeCells("A1:F1");
+
+		const titleCell = worksheet.getCell("A1");
+
+		titleCell.value = "ShopSphere | " + reportInfo.title;
+
+		titleCell.font = {
+		    name: "Calibri",
+		    size: 20,
+		    bold: true,
+		    color: { argb: "FF" + white }
+		};
+
+		titleCell.fill = {
+		    type: "pattern",
+		    pattern: "solid",
+		    fgColor: { argb: "FF" + navy }
+		};
+
+		titleCell.alignment = {
+		    horizontal: "center",
+		    vertical: "middle"
+		};
+
+		worksheet.getRow(1).height = 35;
+
+		// =====================================================
+		// REPORT INFORMATION - COMPACT
+		// =====================================================
+
+		worksheet.mergeCells("A2:F2");
+
+		const infoCell = worksheet.getCell("A2");
+
+		infoCell.value =
+		    "Generated: " + reportInfo.generatedAt +
+		    " | Status: " + reportInfo.status +
+		    " | Search: " + reportInfo.search;
+
+		infoCell.font = {
+		    name: "Calibri",
+		    size: 10,
+		    color: { argb: "FF" + gray }
+		};
+
+		infoCell.alignment = {
+		    horizontal: "center",
+		    vertical: "middle",
+		    wrapText: true
+		};
+
+		worksheet.getRow(2).height = 25;
+
+		// =====================================================
+		// REPORT SUMMARY - COMPACT
+		// =====================================================
+
+		worksheet.mergeCells("A4:F4");
+
+		const orderSummary = worksheet.getCell("A4");
+
+		orderSummary.value =
+		    "TOTAL ORDERS: " + filteredRows.length;
+
+		orderSummary.font = {
+		    name: "Calibri",
+		    size: 12,
+		    bold: true,
+		    color: { argb: "FF" + navy }
+		};
+
+		orderSummary.fill = {
+		    type: "pattern",
+		    pattern: "solid",
+		    fgColor: { argb: "FF" + lightBlue }
+		};
+
+		orderSummary.alignment = {
+		    horizontal: "left",
+		    vertical: "middle"
+		};
+
+		const amountSummary = worksheet.getCell("C4");
+
+		amountSummary.value =
+		    "TOTAL AMOUNT: INR " +
+		    totalAmount.toLocaleString("en-IN", {
+		        minimumFractionDigits: 2,
+		        maximumFractionDigits: 2
+		    });
+
+		amountSummary.font = {
+		    name: "Calibri",
+		    size: 12,
+		    bold: true,
+		    color: { argb: "FF" + navy }
+		};
+
+		amountSummary.fill = {
+		    type: "pattern",
+		    pattern: "solid",
+		    fgColor: { argb: "FF" + lightBlue }
+		};
+
+		amountSummary.alignment = {
+		    horizontal: "left",
+		    vertical: "middle"
+		};
+
+		worksheet.getRow(4).height = 32;
+
+	    // =====================================================
+	    // ORDERS TABLE HEADER
+	    // =====================================================
+
+	    const headerRowNumber = 6;
+
+	    const headerRow = worksheet.getRow(headerRowNumber);
+
+	    headerRow.values = exportData.headers;
+
+	    headerRow.height = 15;
+
+	    headerRow.eachCell(function (cell) {
+
+	        cell.font = {
+	            name: "Calibri",
+	            size: 11,
+	            bold: true,
+	            color: { argb: "FF" + white }
+	        };
+
+	        cell.fill = {
+	            type: "pattern",
+	            pattern: "solid",
+	            fgColor: { argb: "FF" + navy }
+	        };
+
+	        cell.alignment = {
+	            horizontal: "center",
+	            vertical: "middle",
+	            wrapText: true
+	        };
+
+	        cell.border = {
+	            bottom: {
+	                style: "medium",
+	                color: { argb: "FF" + navy }
+	            }
+	        };
+	    });
+
+	    // =====================================================
+	    // ORDER DATA
+	    // =====================================================
+
+	    exportData.data.forEach(function (order, index) {
+
+	        const row = worksheet.addRow([
+	            order[0],
+	            order[1],
+	            order[2],
+	            order[3],
+	            Number(order[4]) || 0,
+	            order[5]
+	        ]);
+
+	        row.height = 25;
+
+	        const rowColor = index % 2 === 0
+	            ? lightGray
+	            : white;
+
+	        row.eachCell(function (cell) {
+
+	            cell.font = {
+	                name: "Calibri",
+	                size: 10,
+	                color: { argb: "FF333333" }
+	            };
+
+	            cell.fill = {
+	                type: "pattern",
+	                pattern: "solid",
+	                fgColor: { argb: "FF" + rowColor }
+	            };
+
+	            cell.alignment = {
+	                vertical: "middle"
+	            };
+
+	            cell.border = {
+	                bottom: {
+	                    style: "thin",
+	                    color: { argb: "FF" + borderColor }
+	                }
+	            };
+	        });
+
+	        // Order ID
+	        row.getCell(1).alignment = {
+	            horizontal: "center",
+	            vertical: "middle"
+	        };
+
+	        // Amount
+	        row.getCell(5).numFmt = '"INR" #,##0.00';
+
+	        row.getCell(5).alignment = {
+	            horizontal: "right",
+	            vertical: "middle"
+	        };
+
+	        // Status
+	        row.getCell(6).alignment = {
+	            horizontal: "center",
+	            vertical: "middle"
+	        };
+	    });
+
+	    // =====================================================
+	    // TABLE FILTER
+	    // =====================================================
+
+	    worksheet.autoFilter = {
+	        from: "A6",
+	        to: "F" + worksheet.rowCount
+	    };
+
+		
+		// =====================================================
+		// EXCEL PRINT LAYOUT - FIT TO PAGE
+		// =====================================================
+
+		worksheet.pageSetup = {
+		    orientation: "landscape",
+		    paperSize: 9, // A4
+		    fitToPage: true,
+		    fitToWidth: 1,
+		    fitToHeight: 0,
+		    margins: {
+		        left: 0.25,
+		        right: 0.25,
+		        top: 0.50,
+		        bottom: 0.50,
+		        header: 0.20,
+		        footer: 0.20
+		    }
+		};
+
+		worksheet.pageSetup.printArea =
+		    "A1:F" + worksheet.rowCount;
+
+		worksheet.pageSetup.horizontalCentered = true;
+	    // =====================================================
+	    // DOWNLOAD EXCEL
+	    // =====================================================
+
+	    const buffer = await workbook.xlsx.writeBuffer();
+
+	    const blob = new Blob(
+	        [buffer],
+	        {
+	            type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+	        }
+	    );
+
+	    const downloadUrl = URL.createObjectURL(blob);
+
+	    const link = document.createElement("a");
+
+	    link.href = downloadUrl;
+
+	    link.download =
+	        "ShopSphere_" +
+	        reportInfo.title.replace(/\s+/g, "_") +
+	        "_" +
+	        reportInfo.generatedDate.replace(/\//g, "-") +
+	        ".xlsx";
+
+	    document.body.appendChild(link);
+	    link.click();
+	    document.body.removeChild(link);
+
+	    setTimeout(function () {
+	        URL.revokeObjectURL(downloadUrl);
+	    }, 1000);
+	}
+
+
+	// =====================================================
+	// SHOPSPHERE - PROFESSIONAL FULL-PAGE PDF ORDER REPORT
+	// =====================================================
+
+	function exportToPDF() {
+
+	    const filteredRows = getFilteredOrders();
+
+	    if (filteredRows.length === 0) {
+	        alert("No orders available to export.");
+	        return;
+	    }
+
+	    const reportInfo = getReportInfo();
+	    const exportData = getExportData(filteredRows);
+
+	    let totalAmount = 0;
+
+	    exportData.data.forEach(function (order) {
+	        totalAmount += Number(order[4]) || 0;
+	    });
+
+	    const { jsPDF } = window.jspdf;
+
+	    const doc = new jsPDF({
+	        orientation: "landscape",
+	        unit: "mm",
+	        format: "a4"
+	    });
+
+	    const pageWidth = doc.internal.pageSize.getWidth();
+	    const pageHeight = doc.internal.pageSize.getHeight();
+
+	    const margin = 8;
+	    const contentWidth = pageWidth - margin * 2;
+
+	    const navy = [40, 55, 90];
+	    const lightBlue = [234, 240, 248];
+	    const gray = [100, 100, 100];
+	    const white = [255, 255, 255];
+
+	    // =====================================================
+	    // FULL-WIDTH REPORT HEADER
+	    // =====================================================
+
+	    doc.setFillColor(...navy);
+
+	    doc.rect(
+	        margin,
+	        8,
+	        contentWidth,
+	        23,
+	        "F"
+	    );
+
+	    doc.setFont("helvetica", "bold");
+	    doc.setFontSize(20);
+	    doc.setTextColor(...white);
+
+	    doc.text(
+	        "ShopSphere | " + reportInfo.title,
+	        pageWidth / 2,
+	        22,
+	        {
+	            align: "center",
+	            maxWidth: contentWidth - 10
+	        }
+	    );
+
+	    // =====================================================
+	    // REPORT INFORMATION
+	    // =====================================================
+
+	    doc.setFont("helvetica", "normal");
+	    doc.setFontSize(9);
+	    doc.setTextColor(...gray);
+
+	    const reportMetadata =
+	        "Generated: " + reportInfo.generatedAt +
+	        "   |   Status: " + reportInfo.status +
+	        "   |   Search: " + reportInfo.search;
+
+	    doc.text(
+	        reportMetadata,
+	        pageWidth / 2,
+	        38,
+	        {
+	            align: "center",
+	            maxWidth: contentWidth
+	        }
+	    );
+
+	    // =====================================================
+	    // REPORT SUMMARY - FULL WIDTH
+	    // =====================================================
+
+	    doc.setFillColor(...lightBlue);
+
+	    doc.rect(
+	        margin,
+	        44,
+	        contentWidth,
+	        16,
+	        "F"
+	    );
+
+	    doc.setFont("helvetica", "bold");
+	    doc.setFontSize(11);
+	    doc.setTextColor(...navy);
+
+	    doc.text(
+	        "TOTAL ORDERS: " + filteredRows.length,
+	        margin + 5,
+	        54
+	    );
+
+	    doc.text(
+	        "TOTAL AMOUNT: INR " +
+	        totalAmount.toLocaleString("en-IN", {
+	            minimumFractionDigits: 2,
+	            maximumFractionDigits: 2
+	        }),
+	        pageWidth - margin - 5,
+	        54,
+	        {
+	            align: "right"
+	        }
+	    );
+
+	    // =====================================================
+	    // ORDERS TABLE - USE FULL AVAILABLE PAGE WIDTH
+	    // =====================================================
+
+	    doc.autoTable({
+
+	        startY: 66,
+
+	        head: [
+	            exportData.headers
+	        ],
+
+	        body: exportData.data.map(function (order) {
+
+	            return [
+	                order[0],
+	                order[1],
+	                order[2],
+	                order[3],
+
+	                "INR " + Number(order[4]).toLocaleString("en-IN", {
+	                    minimumFractionDigits: 2,
+	                    maximumFractionDigits: 2
+	                }),
+
+	                order[5]
+	            ];
+
+	        }),
+
+	        theme: "grid",
+
+	        tableWidth: "auto",
+
+	        margin: {
+	            left: margin,
+	            right: margin,
+	            top: 10,
+	            bottom: 18
+	        },
+
+	        styles: {
+	            font: "helvetica",
+	            fontSize: 9,
+	            cellPadding: 3.5,
+	            textColor: [45, 45, 45],
+	            lineColor: [215, 220, 228],
+	            lineWidth: 0.15,
+	            valign: "middle",
+	            overflow: "linebreak"
+	        },
+
+	        headStyles: {
+	            fillColor: navy,
+	            textColor: white,
+	            fontStyle: "bold",
+	            fontSize: 9,
+	            halign: "center",
+	            valign: "middle",
+	            cellPadding: 4
+	        },
+
+	        alternateRowStyles: {
+	            fillColor: [244, 247, 250]
+	        },
+
+	        // Column widths total 269 mm, matching A4 landscape
+	        // usable width with 8 mm margins.
+	        columnStyles: {
+	            0: {
+	                cellWidth: 22,
+	                halign: "center"
+	            },
+
+	            1: {
+	                cellWidth: 38
+	            },
+
+	            2: {
+	                cellWidth: 65
+	            },
+
+	            3: {
+	                cellWidth: 50
+	            },
+
+	            4: {
+	                cellWidth: 50,
+	                halign: "right"
+	            },
+
+	            5: {
+	                cellWidth: 44,
+	                halign: "center"
+	            }
+	        },
+
+	        // Repeat table header automatically on every page
+	        showHead: "everyPage",
+
+	        // =====================================================
+	        // FOOTER ON EVERY PAGE
+	        // =====================================================
+
+	        didDrawPage: function () {
+
+	            doc.setDrawColor(210, 215, 225);
+
+	            doc.line(
+	                margin,
+	                pageHeight - 13,
+	                pageWidth - margin,
+	                pageHeight - 13
+	            );
+
+	            doc.setFont("helvetica", "normal");
+	            doc.setFontSize(8);
+	            doc.setTextColor(110, 110, 110);
+
+	            doc.text(
+	                "ShopSphere | Order Management Report",
+	                margin,
+	                pageHeight - 7
+	            );
+
+	            doc.text(
+	                "Generated: " + reportInfo.generatedAt,
+	                pageWidth / 2,
+	                pageHeight - 7,
+	                {
+	                    align: "center"
+	                }
+	            );
+
+	        }
+
+	    });
+
+	    // =====================================================
+	    // PAGE NUMBERS
+	    // =====================================================
+
+	    const pageCount = doc.internal.getNumberOfPages();
+
+	    for (let i = 1; i <= pageCount; i++) {
+
+	        doc.setPage(i);
+
+	        doc.setFont("helvetica", "bold");
+	        doc.setFontSize(8);
+	        doc.setTextColor(110, 110, 110);
+
+	        doc.text(
+	            "Page " + i + " of " + pageCount,
+	            pageWidth - margin,
+	            pageHeight - 7,
+	            {
+	                align: "right"
+	            }
+	        );
+
+	    }
+
+	    // =====================================================
+	    // SAVE PDF
+	    // =====================================================
+
+	    const fileName =
+	        "ShopSphere_" +
+	        reportInfo.title.replace(/\s+/g, "_") +
+	        "_" +
+	        reportInfo.generatedDate.replace(/\//g, "-") +
+	        ".pdf";
+
+	    doc.save(fileName);
+
+	}
+
+	
+
+    // =====================================================
+    // EVENT LISTENERS
+    // =====================================================
+
+    searchInput.addEventListener("input", filterOrders);
+
+    statusFilter.addEventListener("change", filterOrders);
+
+    resetButton.addEventListener("click", function () {
+
+        searchInput.value = "";
+        statusFilter.value = "";
 
         filterOrders();
 
     });
 
+    exportExcelButton.addEventListener(
+        "click",
+        exportToExcel
+    );
+
+    exportPDFButton.addEventListener(
+        "click",
+        exportToPDF
+    );
+
+    filterOrders();
+
+});
 </script>
 
 </body>

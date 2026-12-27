@@ -207,3 +207,68 @@
         padding: 13px 10px;
     }
 }
+
+/* =========================================
+   ORDER EXPORT DROPDOWN
+========================================= */
+
+.orders-page #exportDropdown {
+    background: #15803d;
+    border-color: #15803d;
+    color: #ffffff;
+}
+
+.orders-page #exportDropdown:hover {
+    background: #166534;
+    border-color: #166534;
+}
+
+.orders-page .dropdown-menu {
+    min-width: 230px;
+    padding: 8px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.orders-page .dropdown-item {
+    padding: 11px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.orders-page .dropdown-item:hover {
+    background: #f1f5f9;
+}
+
+.orders-page .dropdown-item i {
+    width: 18px;
+}
+
+/* Export and reset button layout */
+
+.orders-page .orders-card-header .d-flex {
+    align-items: center;
+}
+
+@media (max-width: 576px) {
+
+    .orders-page #exportDropdown,
+    .orders-page #resetFilters {
+        width: 100%;
+    }
+
+    .orders-page .orders-card-header .d-flex {
+        width: 100%;
+    }
+
+    .orders-page .dropdown {
+        width: 100%;
+    }
+
+    .orders-page .dropdown-menu {
+        width: 100%;
+    }
+
+}
