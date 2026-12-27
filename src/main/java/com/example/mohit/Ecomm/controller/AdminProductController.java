@@ -1,4 +1,4 @@
-// Admin Product Controller 
+// Admin Product Controller Page
 
 package com.example.mohit.Ecomm.controller;
 
