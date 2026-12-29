@@ -273,32 +273,151 @@ Sensitive configuration values should be stored securely and excluded from versi
 
 ---
 
-## 🖼️ Screenshots
-
 Add screenshots of your application's main pages here to make the repository more attractive and easier to understand.
+## 📸 Application Screenshots
 
-Suggested screenshots:
-
-- Home Page
-- Product Listing Page
-- Product Details Page
-- Shopping Cart
-- Checkout Page
-- User Orders Page
-- Admin Dashboard
-- Add Product Page
-- Return Request Page
-
-Example:
-
-   ### 🏠 Home Pages
-
-| Before Login | After Login |
-|---|---|
-| <img src="Screenshot/Public_SS/01_HomePage.png" width="450"> | <img src="Screenshot/Public_SS/12_HomePage1.png" width="450"> |
-| **Public Home Page** | **Authenticated Home Page** |
+The following screenshots demonstrate the customer-facing pages and administrative features of the ShopSphere E-commerce Application.
 
 ---
+
+## 🛍️ Public Pages
+
+The public section provides a complete shopping experience, including product browsing, user authentication, account management, checkout, payments, and customer support.
+
+### 🏠 Home & Information Pages
+
+| Home Page | Home Page After Login |
+|---|---|
+| <img src="screenshots/Public/01_HomePage.png" width="450"> | <img src="screenshots/Public/12_HomePage1.png" width="450"> |
+| **ShopSphere Home Page** | **Home Page with User Account** |
+
+| About | Contact Us |
+|---|---|
+| <img src="screenshots/Public/04_About.png" width="450"> | <img src="screenshots/Public/05_ContactUs.png" width="450"> |
+| **About ShopSphere** | **Contact & Support** |
+
+| FAQ | Search Products |
+|---|---|
+| <img src="screenshots/Public/06_Faq.png" width="450"> | <img src="screenshots/Public/07_SearchProduct.png" width="450"> |
+| **Frequently Asked Questions** | **Search Products** |
+
+---
+
+### 🔐 Authentication & Account Management
+
+| Signup | Create Account |
+|---|---|
+| <img src="screenshots/Public/08_Signin.png" width="450"> | <img src="screenshots/Public/09_CreateAcc.png" width="450"> |
+| **User Sign In** | **User Registration** |
+
+| Admin Login | User Profile |
+|---|---|
+| <img src="screenshots/Public/10_AdminLogin.png" width="450"> | <img src="screenshots/Public/13_Profile.png" width="450"> |
+| **Admin Login Page** | **User Profile & Account** |
+
+| Feedback | Account Settings |
+|---|---|
+| <img src="screenshots/Public/14_Feedback.png" width="450"> | <img src="screenshots/Public/16_AccountSetting.png" width="450"> |
+| **Customer Feedback** | **Account Settings** |
+
+---
+
+### 🛒 Product & Shopping
+
+| Products | Product Listing |
+|---|---|
+| <img src="screenshots/Public/02_Products.png" width="450"> | <img src="screenshots/Public/03_Products.png" width="450"> |
+| **Browse Products** | **Product Catalog** |
+
+| Product Details | Checkout |
+|---|---|
+| <img src="screenshots/Public/17_Product.png" width="450"> | <img src="screenshots/Public/18_CheckOut.png" width="450"> |
+| **Product Details & Purchase Options** | **Order Checkout** |
+
+---
+
+### 💳 Payment & Returns
+
+| Payment | Payment Page |
+|---|---|
+| <img src="screenshots/Public/19_Payment.png" width="450"> | <img src="screenshots/Public/20_PaymentPage.png" width="450"> |
+| **Payment Confirmation** | **Online Payment Processing** |
+
+| Return & Replacement | Customer Feedback |
+|---|---|
+| <img src="screenshots/Public/15_Return_replace.png" width="450"> | <img src="screenshots/Public/14_Feedback.png" width="450"> |
+| **Return & Replacement Request** | **Customer Feedback** |
+
+---
+
+## 🔐 Admin Panel
+
+The ShopSphere Admin Panel provides centralized management of products, users, orders, returns, and customer feedback.
+
+### 📊 Admin Dashboard
+
+<img src="screenshots/Admin/01_AdminDashboard.png" width="900">
+
+**Admin Dashboard**
+
+---
+
+### 🛒 Product Management
+
+| Manage Products | Product Management |
+|---|---|
+| <img src="screenshots/Admin/02_ManageProducts.png" width="450"> | <img src="screenshots/Admin/07_ManageProducts1.png" width="450"> |
+| **Manage Products** | **Product Management Details** |
+
+| Add Product | Add Product Details |
+|---|---|
+| <img src="screenshots/Admin/13_AddProducts.png" width="450"> | <img src="screenshots/Admin/14_AddProducts1.png" width="450"> |
+| **Add New Product** | **Product Creation Form** |
+
+---
+
+### 👥 User Management
+
+| Manage Users | User Management Details |
+|---|---|
+| <img src="screenshots/Admin/03_ManageUsers.png" width="450"> | <img src="screenshots/Admin/08_ManageUsers1.png" width="450"> |
+| **Manage Users** | **User Management Details** |
+
+---
+
+### 📦 Order Management
+
+| Manage Orders | Order Details |
+|---|---|
+| <img src="screenshots/Admin/04_ManageOrders.png" width="450"> | <img src="screenshots/Admin/09_OrderDetails.png" width="450"> |
+| **Manage Customer Orders** | **Order Details & Status Management** |
+
+| Order Details & Management | Additional Order Details |
+|---|---|
+| <img src="screenshots/Admin/11_OrderDetails1.png" width="450"> | <img src="screenshots/Admin/09_OrderDetails.png" width="450"> |
+| **Order Information** | **Order Management** |
+
+---
+
+### 🔄 Return Management
+
+| Return Requests | Return Request Details |
+|---|---|
+| <img src="screenshots/Admin/05_ReturnRequest.png" width="450"> | <img src="screenshots/Admin/10_ReturnRequest_Details.png" width="450"> |
+| **Manage Return Requests** | **Return Request Details & Processing** |
+
+---
+
+### 💬 Feedback Management
+
+| Feedback Management | Customer Feedback Details |
+|---|---|
+| <img src="screenshots/Admin/06_FeedbackMgmt.png" width="450"> | <img src="screenshots/Admin/12_CustomerFeedback.png" width="450"> |
+| **Manage Customer Feedback** | **Customer Feedback Details** |
+
+---
+
+
 
 ---
 
